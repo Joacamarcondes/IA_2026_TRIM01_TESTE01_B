@@ -15,7 +15,21 @@ Instruções:
 # Dado um dicionário onde as chaves são nomes de alunos e os valores são as suas notas,
 # retorne um NOVO dicionário contendo apenas os alunos aprovados (nota >= 7.0).
 def filtrar_aprovados(diario_notas):
-    pass
+    aprovados = {}
+    for aluno in diario_notas:
+        if diario_notas[aluno] >= 7.0:
+            aprovados[aluno] = diario_notas[aluno]
+    return aprovados
+
+
+diario_notas = {
+    "Joaquim": 8.5,
+    "Renato": 6.0,
+    "Marina": 7.0,
+    "Guilherme": 5.5
+}
+
+print(filtrar_aprovados(diario_notas))
 
 
 # ==============================================================================
@@ -25,7 +39,7 @@ def filtrar_aprovados(diario_notas):
 # Use a função `sorted` com uma função `lambda` para retornar essa lista 
 # ordenada pelo preço (o segundo elemento da tupla) em ordem crescente.
 def ordenar_por_preco(produtos):
-    pass
+    return sorted(produtos, key=lambda x: x[1])
 
 
 # ==============================================================================
@@ -35,7 +49,7 @@ def ordenar_por_preco(produtos):
 # uma nova lista com as temperaturas convertidas para Fahrenheit.
 # Fórmula: F = (C * 9/5) + 32
 def converter_para_fahrenheit(temperaturas_celsius):
-    pass
+    return list(map(lambda c: (c * 9/5) + 32, temperaturas_celsius))
 
 
 # ==============================================================================
@@ -49,20 +63,22 @@ def converter_para_fahrenheit(temperaturas_celsius):
 # O passo recursivo subtrai o denominador do numerador e soma 1 ao resultado 
 # da chamada recursiva.
 def divisao_recursiva(numerador, denominador):
-    pass
-
+    if numerador <= denominador:
+        return 0
+    return 1 + divisao_recursiva(numerador - denominador, denominador)
 
 # ==============================================================================
 # Questão 5: Teoria aplicada à IA (20 pontos)
 # ==============================================================================
-# "O conceito de Mutabilidade é fundamental em Python, especialmente ao lidar 
-# com grandes volumes de dados (Listas, Tuplas, Dicionários). 
-# Explique a diferença entre estruturas de dados mutáveis e imutáveis em Python. 
-# Dê um exemplo de um problema que pode ocorrer se passarmos uma lista mutável 
+# "O conceito de Mutabilidade é fundamental em Python, especialmente ao lidar
+# com grandes volumes de dados (Listas, Tuplas, Dicionários).
+# Explique a diferença entre estruturas de dados mutáveis e imutáveis em Python.
+# Dê um exemplo de um problema que pode ocorrer se passarmos uma lista mutável
 # como argumento padrão numa função de pré-processamento de dados."
 
 RESPOSTA_Q5 = """
-Escreva a sua resposta teórica aqui...
+A diferença entre dados mutaveis e imutaveis, é que nos mutaveis, a gente consegue modificar eles depois de 
+criar-los... e imutaveis, sao dados q nao permite mudar-los.
 """
 
 if __name__ == "__main__":
